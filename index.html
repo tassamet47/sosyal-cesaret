@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cesaret Adımı — Sosyal Kaygıyı Her Gün Küçük Bir Adımla Yen</title>
+<meta name="description" content="Sosyal kaygını her gün küçük bir görevle yen. Ücretsiz, reklamsız; verilerin yalnızca kendi cihazında saklanır.">
+<meta name="theme-color" content="#F5F0E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13161C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cesaret Adımı">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Kutlama efekti: github.com/catdad/canvas-confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<!-- El çizimi vurgular: github.com/rough-stuff/rough-notation -->
+<script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" defer></script>
+<style>
+:root{
+  --bg:#F5F0E8; --surface:#FFFDF9; --surface-2:#F9F4EC; --ink:#1E2430; --muted:#6A6F7A; --line:#E7DFD3;
+  --accent:#D9643A; --accent-ink:#fff; --accent-soft:#F8E4D9; --sage:#4F8A6E; --sage-soft:#DDEBE3;
+  --gold:#C08A1E; --gold-soft:#F5EACF; --danger:#C2413A; --hl:#F6D9A8;
+  --shadow:0 1px 2px rgba(30,36,48,.04),0 10px 30px -14px rgba(30,36,48,.2);
+  --serif:"Fraunces",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13161C; --surface:#1B1F27; --surface-2:#20252F; --ink:#EDE8E0; --muted:#9BA1AC; --line:#2A303B;
+    --accent:#EE8B5F; --accent-ink:#1B1F27; --accent-soft:#3A2A22; --sage:#7DB89A; --sage-soft:#1F2F28;
+    --gold:#E0B04A; --gold-soft:#33291A; --danger:#E5726B; --hl:#5A4320;
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 12px 30px -14px rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13161C; --surface:#1B1F27; --surface-2:#20252F; --ink:#EDE8E0; --muted:#9BA1AC; --line:#2A303B;
+  --accent:#EE8B5F; --accent-ink:#1B1F27; --accent-soft:#3A2A22; --sage:#7DB89A; --sage-soft:#1F2F28;
+  --gold:#E0B04A; --gold-soft:#33291A; --danger:#E5726B; --hl:#5A4320;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 12px 30px -14px rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));min-height:100vh;
+  background-image:radial-gradient(900px 420px at 90% -8%,var(--accent-soft),transparent 62%),radial-gradient(700px 360px at -12% 6%,var(--sage-soft),transparent 60%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+
+/* Üst bar */
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);padding-top:env(safe-area-inset-top)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.15rem;color:inherit;text-decoration:none}
+.brand svg{width:28px;height:28px}
+.streak{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.9rem;color:var(--accent)}
+.streak .i{width:17px;height:17px}
+
+main{padding-top:10px}
+.view{display:none;animation:fade .3s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hello{margin:8px 0 18px}
+.hello .date{color:var(--muted);font-size:.9rem}
+.hello h1{font-size:clamp(1.6rem,6vw,2rem);margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+.card h3{font-size:1.15rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* Görev kartı */
+.task{padding:28px 24px;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--sage),var(--gold),var(--accent))}
+.task-title{font-size:clamp(1.65rem,6.5vw,2.1rem);margin:10px 0 12px}
+.task-desc{font-size:1.08rem}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tag .i{width:14px;height:14px}
+.tag.sage{background:var(--sage-soft);color:var(--sage)}
+.linkbtn{border:none;background:none;padding:0;color:var(--muted);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:6px}
+.linkbtn .i{width:16px;height:16px}
+.linkbtn:hover{color:var(--ink)}
+.linkbtn:disabled{opacity:.4;cursor:not-allowed;text-decoration:none}
+.task-foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:13px 18px;border-radius:16px;font-weight:700;transition:transform .12s,box-shadow .2s;text-decoration:none;color:inherit}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{width:100%;padding:17px;font-size:1.05rem;margin-top:24px}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 10px 24px -12px var(--accent)}
+.btn.sage{background:var(--sage);color:#fff;border-color:var(--sage)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--danger)}
+.btn.sm{padding:9px 13px;font-size:.88rem;border-radius:12px}
+.btn.sm .i{width:17px;height:17px}
+.btn.block{width:100%}
+
+.tips{margin:18px 0 0;padding:16px 18px;border-radius:16px;background:var(--surface-2);list-style:none;display:grid;gap:10px;font-size:.93rem}
+.tips li{display:flex;gap:10px}
+.tips li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-top:8px}
+
+/* Sonuç */
+.result{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:18px;padding:16px;border-radius:18px;background:var(--surface-2)}
+.result div{text-align:center}
+.result b{display:block;font-family:var(--serif);font-size:1.25rem}
+.result span{font-size:.78rem;color:var(--muted)}
+.result .arrow{color:var(--muted)}
+.insight{margin-top:16px;font-size:1.02rem}
+.countdown{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:.92rem}
+.countdown b{font-family:var(--serif);font-size:1.35rem;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.field{margin-top:16px}
+.field > label{display:block;font-weight:700;margin-bottom:8px;font-size:.95rem}
+.saved{font-size:.8rem;color:var(--sage);opacity:0;transition:.3s}
+.saved.show{opacity:1}
+
+/* 5'li ölçek */
+.scale5{display:grid;gap:8px;margin-top:16px}
+.scale5 button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface-2);font-weight:600;text-align:left;transition:.15s}
+.scale5 button i{width:14px;height:14px;border-radius:50%;flex:none}
+.scale5 button small{margin-left:auto;color:var(--muted);font-weight:500}
+.scale5 button:hover{border-color:var(--muted)}
+.scale5 button.on{border-color:var(--ink);background:var(--surface);box-shadow:var(--shadow)}
+
+.quote{font-family:var(--serif);font-style:italic;font-size:1.1rem;white-space:pre-wrap}
+.donate{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,var(--gold-soft),var(--surface) 75%)}
+.donate .cup{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.donate .cup .i{width:26px;height:26px}
+.nudge{display:flex;gap:14px;align-items:flex-start}
+.nudge .ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage)}
+.x{border:none;background:none;color:var(--muted);padding:4px}
+
+/* Geçmiş */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats3 > div + div{border-left:1px solid var(--line)}
+.stats3 b{display:inline-block;font-family:var(--serif);font-size:2rem;line-height:1.1}
+.stats3 span{display:block;font-size:.8rem;color:var(--muted)}
+.rank{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.bar{height:9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .6s}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head h3{text-transform:capitalize}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-size:.72rem;font-weight:700;color:var(--muted)}
+.day{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:var(--surface-2);font-weight:600;font-size:.9rem;padding:0}
+.day.empty{background:none;pointer-events:none}
+.day.future{opacity:.4}
+.day.done{background:var(--accent);color:var(--accent-ink)}
+.day.easy{background:var(--sage);color:#fff}
+.day.today{border-color:var(--ink)}
+.day.sel{box-shadow:0 0 0 3px var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px}
+.detail{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.note-box{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);white-space:pre-wrap;font-size:.93rem}
+svg.chart{width:100%;height:auto;display:block;margin-top:10px}
+svg.chart text{fill:var(--muted);font-size:14px;font-family:var(--sans)}
+.chart-legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.badge{text-align:center;padding:12px 6px;border-radius:16px;background:var(--surface-2)}
+.badge .e{font-size:1.8rem;display:block;line-height:1.2}
+.badge b{display:block;font-size:.78rem;margin-top:4px}
+.badge.locked{opacity:.38;filter:grayscale(1)}
+
+/* Araçlar */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.88rem}
+.tab .i{width:17px;height:17px}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:14px;background:var(--surface-2)}
+.seg button{border:none;background:none;padding:9px 4px;border-radius:10px;font-weight:600;font-size:.85rem;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.breath-stage{display:grid;place-items:center;height:280px}
+.breath-circle{width:230px;height:230px;border-radius:50%;display:grid;place-items:center;text-align:center;transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;
+  background:radial-gradient(circle at 35% 30%,var(--sage-soft),color-mix(in srgb,var(--sage) 55%,transparent));box-shadow:0 20px 60px -20px var(--sage)}
+.breath-circle b{display:block;font-family:var(--serif);font-size:1.35rem}
+.breath-circle span{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.ground{text-align:center;padding:14px 0 4px}
+.ground .num{font-family:var(--serif);font-size:4.2rem;line-height:1;color:var(--accent)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.flips{display:grid;gap:10px}
+.flip{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;transition:background .25s}
+.flip q{font-family:var(--serif);font-size:1.12rem;font-weight:600}
+.flip p{display:none;margin-top:10px;font-size:.94rem}
+.flip small{display:block;margin-top:8px;color:var(--muted);font-size:.8rem;font-weight:600}
+.flip.on{background:var(--sage-soft);border-color:transparent}
+.flip.on p{display:block}
+.flip.on small{display:none}
+.lib{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.lib:last-child{border:none}
+.lib .lv{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--accent-soft);color:var(--accent)}
+.lib h4{margin:0;font-size:.98rem}
+.lib p{font-size:.88rem;color:var(--muted)}
+.lib .grow{flex:1;min-width:0}
+
+/* Ayarlar */
+.levels{display:grid;gap:8px;margin-top:12px}
+.lvl{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2)}
+.lvl b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line)}
+.lvl strong{display:block;font-size:.95rem}
+.lvl span{font-size:.84rem;color:var(--muted)}
+.lvl.on{border-color:var(--accent);background:var(--accent-soft)}
+.lvl.on b{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.grid2 .btn{font-size:.88rem;padding:12px 8px}
+.steps{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:.95rem}
+.notice{padding:14px 16px;border-radius:16px;background:var(--gold-soft);font-size:.88rem;margin-top:14px}
+.banner{display:none;margin-bottom:12px}
+.banner.show{display:block}
+
+/* Menü */
+nav.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:2px;padding:6px;border-radius:24px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 16px 40px -16px rgba(0,0,0,.35)}
+nav.dock button{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;padding:8px 16px;border-radius:18px;font-size:.72rem;font-weight:700;color:var(--muted);min-width:70px}
+nav.dock button .i{width:22px;height:22px}
+nav.dock button.active{background:var(--ink);color:var(--bg)}
+
+/* Alt sayfa (sheet) & bildirim */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(10,12,16,.5);backdrop-filter:blur(3px)}
+.modal.show{display:flex;animation:fade .2s}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--surface);border-radius:28px 28px 0 0;padding:14px 22px calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
+.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 16px}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+@media (min-width:640px){.modal{align-items:center}.sheet{border-radius:28px}}
+.sheet h2{font-size:1.45rem}
+.toasts{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,400px)}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow);animation:fade .25s}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin:36px 0 8px;line-height:1.9}
+footer a{color:inherit}
+@media (max-width:420px){nav.dock button{min-width:0;padding:8px 13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#today" data-action="go" data-view="today" aria-label="Cesaret Adımı">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="14" width="5" height="7" rx="1.4" fill="#F0B08F"/><rect x="9.5" y="9" width="5" height="12" rx="1.4" fill="#E98A62"/><rect x="16" y="3" width="5" height="18" rx="1.4" fill="#D9643A"/></svg>
+      Cesaret Adımı
+    </a>
+    <span class="streak" id="streakPill" title="Günlük seri"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice banner" id="storageBanner">Tarayıcın bu sayfada veri saklamaya izin vermiyor (gizli sekme olabilir). İlerlemeni kaybetmemek için siteyi normal sekmede aç.</div>
+  <section class="view active" id="view-today"></section>
+  <section class="view" id="view-history"></section>
+  <section class="view" id="view-tools"></section>
+  <section class="view" id="view-settings"></section>
+  <footer>Ücretsiz · Reklamsız · Verilerin yalnızca bu cihazda<br><a href="https://www.shopier.com/TheGELISIM/54128400" target="_blank" rel="noopener">☕ Cesaret Adımı'na bir kahve ısmarla</a></footer>
+</main>
+
+<nav class="dock" aria-label="Ana menü" id="dock"></nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<noscript><div class="wrap"><div class="card">Bu uygulama çalışmak için JavaScript gerektirir.</div></div></noscript>
+
+<script>
+"use strict";
+/* ============ AYARLAR ============ */
+const DONATE_URL = "https://www.shopier.com/TheGELISIM/54128400";
+const KEY = "cesaret-adimi-v2";
+const MAX_SWAPS = 2;
+
+/* ============ İKONLAR (Lucide — github.com/lucide-icons/lucide, ISC lisansı) ============ */
+const ICONS = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  calendar:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+  settings:'<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  coffee:'<path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
+  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  up:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  clipboard:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  trash:'<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  phone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  anchor:'<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>',
+  message:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  list:'<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+
+/* ============ İÇERİK ============ */
+const CATS = {goz:"Göz teması", sohbet:"Sohbet", gorunur:"Görünür olmak", telefon:"Telefon & mesaj", ret:"Ret & hata", sefkat:"Öz-şefkat", grup:"Grup"};
+const LEVELS = {
+  1:["Isınma","En küçük adımlarla başlamak istiyorum."],
+  2:["Küçük Adımlar","Kısa etkileşimler zor ama yapılabilir."],
+  3:["Konfor Kenarı","Günlük etkileşimleri yönetebiliyorum."],
+  4:["Cesur Adımlar","Zorlayıcı durumlara hazırım."],
+  5:["Ustalık","Büyük korkularımın üzerine gitmek istiyorum."]
+};
+// Gerginlik ölçeği (1-5)
+const SCALE = {1:["Rahat","var(--sage)"],2:["Hafif","#8DB49F"],3:["Orta","var(--gold)"],4:["Yüksek","#E3874F"],5:["Çok yüksek","var(--accent)"]};
+// [id, basamak, kategori, başlık, açıklama, kolay versiyon]
+const TASKS = [
+ ["g1",1,"goz","Göz teması ve gülümseme","Bugün bir kasiyer, şoför ya da görevliyle iki saniyelik göz teması kur ve gülümse.","Sadece bir kez kısa göz teması kur; gülümsemek şart değil."],
+ ["g2",1,"goz","Başını kaldırıp yürü","Beş dakika boyunca telefona bakmadan, başın dik yürü ve karşılaştığın insanların yüzlerine nazikçe bak.","İki dakika telefonsuz, başın dik yürü."],
+ ["s1",1,"sohbet","Tam cümleyle teşekkür","Birine teşekkür ederken 'Çok teşekkür ederim, iyi günler!' gibi net ve duyulur bir cümle kur.","Sesli ve net bir 'teşekkürler' de."],
+ ["s2",1,"sohbet","İlk selamı sen ver","Komşuna, bir görevliye ya da apartmanda karşılaştığın birine ilk sen 'Günaydın' ya da 'Kolay gelsin' de.","Başınla selam ver ve göz teması kur."],
+ ["s3",1,"sohbet","Siparişini net ver","Kafe, fırın ya da markette siparişini acele etmeden, normal ses tonunda ve tam bir cümleyle ver.","Menüyü gösterebilirsin ama en az bir cümle söyle."],
+ ["t1",1,"telefon","Mesaja ilk sen yaz","Uzun süredir konuşmadığın birine 'Aklıma geldin, nasılsın?' diye yaz.","Bir grup sohbetindeki mesaja tepki ya da kısa bir yanıt bırak."],
+ ["f1",1,"sefkat","Kaygıyı adlandır","Bugün kaygılandığın bir anı fark et ve yaz: Ne oldu, aklından ne geçti, bedeninde ne hissettin?","Sadece bedeninde ne hissettiğini tek cümleyle not et."],
+ ["f2",1,"sefkat","Kendine arkadaşın gibi konuş","Zorlandığın bir konu için kendine, sevdiğin bir arkadaşına söyleyeceğin gibi destekleyici bir mesaj yaz ve sesli oku.","Destekleyici cümleyi sadece yaz."],
+ ["f3",1,"sefkat","Cesaret listesi","Geçmişte sosyal olarak üstesinden geldiğin, ne kadar küçük olursa olsun, üç anı yaz.","Tek bir anı yaz."],
+ ["v1",1,"gorunur","Ayna tanıtımı","Aynanın karşısında bir dakika kendini tanıt: adın, ne yaptığın ve sevdiğin bir şey.","Yirmi saniyelik kısa bir tanıtım yap."],
+ ["v2",1,"gorunur","Kapıyı tut","Arkandan gelen biri için kapıyı tut ve göz teması kur.","Kapıyı tut; göz teması isteğe bağlı."],
+ ["s4",2,"sohbet","Kasiyere bir soru","Kasiyere 'Bugün yoğun mu?' ya da 'Kolay gelsin, günün nasıl geçiyor?' gibi kısa bir soru sor.","'Kolay gelsin' de ve gülümse."],
+ ["s5",2,"sohbet","'İyiyim'in ötesine geç","Biri 'Nasılsın?' dediğinde 'İyiyim' deyip geçme: küçük bir detay ekle ve karşı soru sor.","Sadece 'Sen nasılsın?' diye karşı soru sor."],
+ ["s6",2,"sohbet","İçten bir iltifat","Birinin yaptığı bir şeyi içtenlikle öv: bir iş arkadaşı, garson, öğretmen ya da arkadaş.","İltifatını mesajla gönder."],
+ ["s7",2,"sohbet","'Bence…' de","Bir sohbette 'Bence…' diye başlayan bir cümleyle fikrini söyle.","Başkasının fikrine 'Katılıyorum, çünkü…' diye bir ekleme yap."],
+ ["s8",2,"sohbet","Mağazada soru sor","Bir mağaza çalışanına bir ürünle ilgili soru sor (malzeme, beden, kullanım).","Sadece bir ürünün fiyatını ya da yerini sor."],
+ ["v3",2,"gorunur","Yol sor","Bir yabancıya yol, bir dükkânın yerini ya da otobüs saatini sor.","Zaten bildiğin bir yeri teyit etmek için sor."],
+ ["v4",2,"gorunur","Fotoğrafını çektir","Bir yabancıdan fotoğrafını çekmesini rica et.","Birinden bir şeyi uzatmasını ya da yer açmasını rica et."],
+ ["t2",2,"telefon","Sesli mesaj gönder","Bir arkadaşına yazmak yerine 30 saniyelik bir sesli mesaj gönder.","On saniyelik bir sesli mesaj gönder."],
+ ["t3",2,"telefon","Buluşma teklif et","Bir arkadaşına kısa bir buluşma (kahve, yürüyüş) teklif et ve gün öner.","'Bu ara görüşelim mi?' diye yaz."],
+ ["r1",2,"ret","'Hayır, teşekkürler' de","Küçük bir teklife (poşet, ek ürün, kampanya) açıklama yapmadan kibarca 'Hayır, teşekkürler' de.","Reddederken kısa bir açıklama yapabilirsin."],
+ ["f4",2,"sefkat","Zihin filmini durdur","Bir sosyal etkileşimden sonra zihninde sahneyi tekrar oynattığını fark et; bunu nazikçe adlandır ('yine film izliyorum') ve dikkatini başka bir şeye ver.","Gün sonunda bugün tekrar oynattığın bir sahneyi yaz ve 'Bitti, geçti' de."],
+ ["t4",3,"telefon","Telefonla bilgi al","Bir restoran, eczane ya da mağazayı arayıp çalışma saatlerini veya bir ürünü sor.","Mesaj atacağın tanıdık birini bu kez ara."],
+ ["s9",3,"sohbet","Sırada sohbet","Sırada beklerken ya da bir etkinlikte bir yabancıyla en az üç cümlelik sohbet et.","Ortama dair kısa bir yorum yap ('Bugün amma kalabalık')."],
+ ["s10",3,"sohbet","İsmini kullan","Yeni tanıştığın birinin adını sohbette kullan; unuttuysan rahatça tekrar sor.","Bir çalışana yaka kartındaki adıyla teşekkür et."],
+ ["s11",3,"sohbet","Kendini tanıt","Bir kişiye ya da gruba ilk sen 'Merhaba, ben …' diye kendini tanıt.","Çevrim içi bir toplulukta kısa bir tanıtım yazısı paylaş."],
+ ["g3",3,"goz","Dinlerken göz teması","Bir sohbet boyunca karşındakini dinlerken göz temasını büyük ölçüde koru.","Cümlelerin başında ve sonunda göz teması kur."],
+ ["v5",3,"gorunur","Yalnız kafe","Bir kafede yalnız başına 20 dakika otur; telefona bakmadan, bir kitapla ya da sadece etrafı izleyerek.","On dakika otur, telefon serbest."],
+ ["v6",3,"gorunur","Kendi sesinle paylaş","Sosyal medyada kendi fikrini ya da ürettiğin bir şeyi paylaş.","Birinin gönderisine anlamlı bir yorum yaz."],
+ ["r2",3,"ret","Siparişi özelleştir","Siparişinde küçük bir değişiklik iste (sossuz olsun, daha sıcak olsun, farklı bardak).","Ekstra peçete ya da su iste."],
+ ["r3",3,"ret","'Bilmiyorum' de","Bilmediğin bir konuda 'Bunu bilmiyorum, açıklar mısın?' de.","Aynı soruyu sonradan mesajla sor."],
+ ["r4",3,"ret","İade ya da değişim","Bir ürünü iade et, değiştir ya da eksik/yanlış bir şeyi kibarca bildir.","Sadece iade koşullarını sor."],
+ ["r5",3,"ret","Küçük bir ricada bulun","Reddedilme ihtimali olan küçük bir istekte bulun: tadımlık iste, ekstra bir şey iste, priz kullanmayı rica et.","Kabul edileceğinden neredeyse emin olduğun bir rica yap."],
+ ["p1",3,"grup","Toplantıda ya da derste söz al","Bir toplantıda ya da derste bir soru sor veya kısa bir yorum yap.","Toplantı/ders bitince yöneticine ya da hocana birebir soru sor."],
+ ["r6",4,"ret","Bilerek küçük bir 'hata' yap","Kasıtlı küçük bir aksilik yap: kasada bozuk parayı düşürüp yavaşça topla ya da bir kelimeyi yanlış söyleyip düzelt. İnsanların tepkisinin ne kadar küçük olduğunu gözlemle.","Sakin bir yerde bir eşyanı düşür ve acele etmeden topla."],
+ ["r7",4,"ret","İndirim iste","Bir dükkânda ya da pazarda kibarca indirim iste.","Herhangi bir kampanya olup olmadığını sor."],
+ ["r8",4,"ret","Net bir sınır koy","Seni rahatsız eden bir durumu kibar ama net bir dille ifade et.","Sınırını yazılı olarak ifade et."],
+ ["s12",4,"sohbet","Sessizliğe izin ver","Bir sohbette oluşan sessizliği hemen doldurmaya çalışma; üç saniye sakince bekle.","Bir-iki saniyelik sessizliğe izin ver."],
+ ["s13",4,"sohbet","Yardım teklif et","Zorlanan birine yardım teklif et: çanta taşımak, yön göstermek, bir şeye uzanmak.","Bir iş arkadaşına ya da sınıf arkadaşına yardım teklif et."],
+ ["p2",4,"grup","Konuşan bir gruba katıl","Halihazırda konuşan bir gruba katıl ve en az bir katkı yap.","Grubun yanında dur, dinle ve onaylayarak bir kez tepki ver."],
+ ["p3",4,"grup","Yeni bir topluluk","Bir atölyeye, kulübe ya da buluşma etkinliğine katıl veya kaydol.","Katılabileceğin bir etkinlik bul ve tarihini takvimine yaz."],
+ ["t5",4,"telefon","Görüntülü arama","Bir arkadaşınla en az beş dakika görüntülü konuş.","Sesli arama yap."],
+ ["v7",4,"gorunur","Dikkat çekici bir detay","Parlak renkli bir kıyafet ya da göze çarpan bir aksesuar ile dışarı çık.","Küçük ama fark edilir bir aksesuar tak."],
+ ["g4",4,"goz","Garsonu sen çağır","Bir restoranda göz teması ve el işaretiyle garsonu kendin çağır.","Garson masaya geldiğinde ek bir şey iste."],
+ ["p4",5,"grup","Topluluk önünde konuş","Beş ya da daha fazla kişinin önünde bir dakika konuş: toplantı, ders, aile sofrası.","Üç kişiye kısa bir hikâye anlat."],
+ ["p5",5,"grup","Farklı bir görüş savun","Bir toplantıda ya da grupta saygılı bir şekilde farklı bir görüş belirt.","Farklı görüşünü birebir konuşmada belirt."],
+ ["s14",5,"sohbet","Sohbeti başlat ve bitir","Tanımadığın biriyle beş dakika sohbet et ve sohbeti nazikçe kendin bitir.","İki dakikalık bir sohbet başlat."],
+ ["s15",5,"sohbet","Yabancıya iltifat","Bir yabancıya içten bir iltifat et (kıyafeti, köpeği, bir davranışı).","Bir çalışana iltifat et."],
+ ["s16",5,"sohbet","Kahveye davet et","Az tanıdığın birini kahveye ya da yürüyüşe davet et.","Davetini mesajla yap."],
+ ["r9",5,"ret","Büyük ret denemesi","'Hayır' cevabı alma ihtimali yüksek bir istekte bulun: mutfağı görmeyi iste, ücretsiz deneme iste. Ret gelirse gülümse ve teşekkür et.","Orta zorlukta bir ricada bulun."],
+ ["r10",5,"ret","Garip soru","Bir mağazada orada olmayacağı belli bir ürünü sor (kitapçıda ekmek gibi) ve tepkiyi gözlemle.","Bir mağazada olmayan bir ürünün bulunup bulunmadığını sor."],
+ ["r11",5,"ret","Dürüst geri bildirim iste","Birinden yaptığın bir iş hakkında dürüst geri bildirim iste ve savunmaya geçmeden dinle.","Yakın bir arkadaşından geri bildirim iste."],
+ ["v8",5,"gorunur","Yalnız bir etkinlik","Sinemaya, konsere ya da bir etkinliğe tek başına git.","Müzeye ya da parka tek başına git."],
+ ["v9",5,"gorunur","Sesini ya da yüzünü paylaş","Kendi sesinin veya görüntünün olduğu bir içerik paylaş.","Sesli ya da görüntülü kaydını yakın bir arkadaşına gönder."]
+].map(([id,lv,cat,title,desc,easy])=>({id,lv,cat,title,desc,easy}));
+const TASK = Object.fromEntries(TASKS.map(t=>[t.id,t]));
+
+const TIPS = [
+ "İnsanlar bizi düşündüğümüzden çok daha az fark eder. Çoğu kendi kaygısıyla meşguldür.",
+ "Kaçmadan durumda kaldığında kaygı zirve yapar ve zamanla kendiliğinden azalır.",
+ "Telefona bakmak, göz kaçırmak gibi 'güvenlik davranışları' kısa vadede rahatlatır ama kaygıyı uzun vadede besler.",
+ "Kendini izlemek yerine karşındakinin ne söylediğine odaklanmak kaygıyı belirgin şekilde düşürür.",
+ "Kaygı ve heyecan bedende neredeyse aynı hissedilir. Kendine 'Heyecanlıyım' demek enerjiyi lehine çevirebilir.",
+ "İnsanlar küçük kusurları olan kişileri genellikle daha samimi ve sevimli bulur.",
+ "Nefes verişini alışından uzun tutmak bedenin sakinleşme sistemini harekete geçirir.",
+ "İlerleme düz bir çizgi değildir. Zor bir gün, geriye gittiğin anlamına gelmez.",
+ "İçindeki gerginlik dışarıdan sandığın kadar görünmez. Titrediğini sen hissedersin, onlar çoğu zaman fark etmez."
+];
+const REFRAMES = [
+ ["Herkes bana bakıyor.","İnsanlar bizi düşündüğümüzün yaklaşık yarısı kadar fark eder. Çoğu kendi dünyasıyla meşgul."],
+ ["Sesim titrerse rezil olurum.","İçindeki gerginlik dışarıdan sandığın kadar görünmez. Görünse bile çoğu insan anlayışla karşılar."],
+ ["Söyleyecek ilginç bir şeyim yok.","Sohbet bir performans değil. Merakla soru sormak, ilginç görünmeye çalışmaktan çok daha fazla bağ kurar."],
+ ["Reddedilirsem dayanamam.","Ret bir olaydır, kimliğin değil. Her ret aslında dayanabildiğinin kanıtıdır ve etkisi her seferinde azalır."],
+ ["Sessizlik olursa benim suçum.","Sohbetin sorumluluğu iki tarafa aittir. Kısa duraklamalar doğaldır ve çoğu zaman fark edilmez bile."],
+ ["Önceden her şeyi hazırlamalıyım.","Aşırı prova seni kafanın içine hapseder. Anda kalmak daha doğal bir sohbet sağlar."],
+ ["Garip bir şey söyledim, beni düşünüyorlar.","Sen başkalarının 'garip' cümlelerinden kaçını hatırlıyorsun? Büyük ihtimalle onlar da seninkini çoktan unuttu."],
+ ["Kaygılı olduğum anlaşılırsa kötü olur.","Kaygı insani bir duygu. 'Biraz heyecanlıyım' demek çoğu zaman hem senin hem karşındakinin gerginliğini azaltır."]
+];
+const RANKS = [[0,"İlk Kıvılcım"],[60,"Cesaret Tohumu"],[180,"Kaşif"],[400,"Cesur Yürek"],[750,"Sahne Sahibi"],[1200,"Sosyal Usta"],[2000,"Özgür Ruh"]];
+const BADGES = [
+ {id:"first", e:"🌱", name:"İlk Adım",       desc:"İlk görevini tamamla",                 t:s=>s.total>=1},
+ {id:"s3",    e:"🔥", name:"Kıvılcım",       desc:"3 günlük seri yap",                     t:s=>s.longest>=3},
+ {id:"s7",    e:"📅", name:"Bir Hafta",      desc:"7 günlük seri yap",                     t:s=>s.longest>=7},
+ {id:"s30",   e:"🏆", name:"Bir Ay",         desc:"30 günlük seri yap",                    t:s=>s.longest>=30},
+ {id:"t10",   e:"🎯", name:"On Adım",        desc:"10 görev tamamla",                      t:s=>s.total>=10},
+ {id:"t50",   e:"🗻", name:"Zirve Yolcusu",  desc:"50 görev tamamla",                      t:s=>s.total>=50},
+ {id:"myth",  e:"🔍", name:"Tahmin Avcısı",  desc:"5 görev beklediğinden rahat geçsin",    t:s=>s.over>=5},
+ {id:"hard",  e:"🛡️", name:"Zor Günde Bile", desc:"Yüksek gerginliğe rağmen 3 görev yap",  t:s=>s.hard>=3},
+ {id:"brave", e:"🦊", name:"Cesur Yürek",    desc:"4. basamaktan bir görev yap",           t:s=>s.maxFull>=4},
+ {id:"stage", e:"🎤", name:"Sahne Senin",    desc:"5. basamaktan bir görev yap",           t:s=>s.maxFull>=5},
+ {id:"note",  e:"📓", name:"Günlükçü",       desc:"10 göreve not yaz",                     t:s=>s.notes>=10},
+ {id:"all",   e:"🧩", name:"Çok Yönlü",      desc:"Her alandan bir görev yap",             t:s=>s.cats>=Object.keys(CATS).length}
+];
+
+/* ============ DEPOLAMA ============ */
+let storageOK=true;
+try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); }catch(e){ storageOK=false; }
+function defaults(){ return {v:2,name:"",why:"",level:1,theme:"auto",onboarded:false,entries:{},days:{},luDismiss:0,installHidden:false}; }
+function load(){ try{ const r=storageOK&&localStorage.getItem(KEY); return r? Object.assign(defaults(),JSON.parse(r)) : defaults(); }catch(e){ return defaults(); } }
+let S=load();
+function save(){ if(!storageOK) return; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast("Kaydedilemedi: depolama dolu olabilir."); } }
+
+/* ============ YARDIMCILAR ============ */
+function pad(n){ return String(n).padStart(2,"0"); }
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function dateKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function todayKey(){ return dateKey(new Date()); }
+function parseKey(k){ const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d); }
+function addDays(k,n){ const d=parseKey(k); d.setDate(d.getDate()+n); return dateKey(d); }
+function fmt(k,o={weekday:"long",day:"numeric",month:"long"}){ return parseKey(k).toLocaleDateString("tr-TR",o); }
+function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+function clampLevel(n){ return Math.min(5,Math.max(1,Number(n)||1)); }
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function toast(msg){ const el=document.createElement("div"); el.className="toast"; el.textContent=msg; $("#toasts").appendChild(el); setTimeout(()=>el.remove(),3000); }
+function celebrate(){
+  if(typeof confetti!=="function"||reduced()) return;
+  const colors=["#D9643A","#4F8A6E","#C08A1E","#F0B08F"];
+  confetti({particleCount:90,spread:75,origin:{y:.65},colors});
+  setTimeout(()=>confetti({particleCount:45,angle:60,spread:60,origin:{x:0,y:.7},colors}),200);
+  setTimeout(()=>confetti({particleCount:45,angle:120,spread:60,origin:{x:1,y:.7},colors}),350);
+}
+// El çizimi vurgu — Rough Notation yüklenemezse sessizce atlanır
+function annotate(sel,opts,delay=0){
+  setTimeout(()=>requestAnimationFrame(()=>{
+    const el=$(sel); if(!el||!window.RoughNotation||reduced()) return;
+    const color=getComputedStyle(document.documentElement).getPropertyValue(opts.type==="highlight"?"--hl":"--accent").trim();
+    window.RoughNotation.annotate(el,Object.assign({color,strokeWidth:2,padding:3,animationDuration:900},opts)).show();
+  }),delay);
+}
+function openSheet(html,dismissable=true){
+  $("#sheet").innerHTML=html; const m=$("#modal"); m.classList.add("show"); m.dataset.dismiss=dismissable?"1":"0";
+  const f=m.querySelector("[autofocus]"); if(f) setTimeout(()=>f.focus(),60);
+}
+function closeSheet(){ $("#modal").classList.remove("show"); $("#sheet").innerHTML=""; }
+
+/* ============ GÖREV MANTIĞI ============ */
+function pickTask(date,level,salt,exclude=[]){
+  let pool=TASKS.filter(t=>t.lv===level);
+  const recent=new Set([...Object.keys(S.entries).sort().slice(-Math.max(3,pool.length-3)).map(k=>S.entries[k].taskId),...exclude]);
+  const fresh=pool.filter(t=>!recent.has(t.id));
+  if(fresh.length) pool=fresh; else { const alt=pool.filter(t=>!exclude.includes(t.id)); if(alt.length) pool=alt; }
+  return pool[hash(date+"|"+level+"|"+salt)%pool.length].id;
+}
+function day(k=todayKey()){
+  let d=S.days[k];
+  if(!d||!TASK[d.taskId]){ d={taskId:pickTask(k,S.level,0),easy:false,swaps:0,pre:null,accepted:false}; S.days[k]=d; save(); }
+  return d;
+}
+function xpOf(e){ return (e.easy?e.level*5:e.level*10)+(e.note&&e.note.trim()?5:0); }
+function stats(){
+  const keys=Object.keys(S.entries).sort(), list=keys.map(k=>({date:k,...S.entries[k]})), set=new Set(keys);
+  let streak=0,k=todayKey(); if(!set.has(k)) k=addDays(k,-1); while(set.has(k)){ streak++; k=addDays(k,-1); }
+  let longest=0,run=0,prev=null; for(const d of keys){ run=prev&&addDays(prev,1)===d?run+1:1; longest=Math.max(longest,run); prev=d; }
+  return {list,total:list.length,streak,longest,xp:list.reduce((s,e)=>s+xpOf(e),0),
+    over:list.filter(e=>e.post<e.pre).length, hard:list.filter(e=>e.pre>=4).length,
+    notes:list.filter(e=>e.note&&e.note.trim()).length, maxFull:list.filter(e=>!e.easy).reduce((m,e)=>Math.max(m,e.level),0),
+    cats:new Set(list.map(e=>e.cat)).size, atLevel:list.filter(e=>!e.easy&&e.level===S.level)};
+}
+function rank(xp){
+  let i=0; RANKS.forEach((r,j)=>{ if(xp>=r[0]) i=j; });
+  const n=RANKS[i+1]; return {name:RANKS[i][1],next:n&&n[0],nextName:n&&n[1],pct:n?Math.round((xp-RANKS[i][0])/(n[0]-RANKS[i][0])*100):100};
+}
+function earned(s){ return new Set(BADGES.filter(b=>b.t(s)).map(b=>b.id)); }
+
+/* ============ PWA (telefona kurulum) ============ */
+let installEvt=null;
+function isStandalone(){ return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; render(); });
+window.addEventListener("appinstalled",()=>{ installEvt=null; S.installHidden=true; save(); toast("Cesaret Adımı telefonuna kuruldu 🎉"); render(); });
+async function doInstall(){
+  if(!installEvt) return openSheet(installHelp());
+  installEvt.prompt(); const r=await installEvt.userChoice; installEvt=null;
+  if(r.outcome==="accepted"){ S.installHidden=true; save(); } render();
+}
+function installHelp(){
+  return `<h2>Telefonuna kur</h2><p class="muted" style="margin-top:6px">Ana ekranına ekle; bir uygulama gibi tek dokunuşla aç, internet olmadan da çalışsın.</p>
+  ${isIOS? `<ol class="steps"><li>Bu sayfayı <b>Safari</b>'de aç.</li><li>Alttaki <b>Paylaş</b> ${ic("share")} simgesine dokun.</li><li><b>Ana Ekrana Ekle</b>'yi seç.</li><li>Sağ üstteki <b>Ekle</b>'ye dokun.</li></ol>`
+         : `<ol class="steps"><li>Bu sayfayı <b>Chrome</b>'da aç.</li><li>Sağ üstteki <b>⋮</b> menüsüne dokun.</li><li><b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.</li><li><b>Yükle</b>'ye dokun.</li></ol>`}
+  <button class="btn primary big" data-action="close">Tamam</button>`;
+}
+
+/* ============ GÖRÜNÜMLER ============ */
+const VIEWS=[["today","Bugün","sun"],["history","Geçmiş","calendar"],["tools","Araçlar","wind"],["settings","Ayarlar","settings"]];
+let view="today";
+$("#dock").innerHTML=VIEWS.map(([id,l,i])=>`<button data-action="go" data-view="${id}">${ic(i)}${l}</button>`).join("");
+function go(v){
+  view=v; stopBreath();
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id==="view-"+v));
+  document.querySelectorAll("#dock button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+  render(); window.scrollTo(0,0);
+  if(location.hash!=="#"+v) history.replaceState(null,"","#"+v);
+}
+function render(){
+  const s=stats();
+  $("#streakPill").innerHTML=ic("flame")+s.streak;
+  ({today:renderToday,history:renderHistory,tools:renderTools,settings:renderSettings})[view](s);
+}
+function greet(){ const h=new Date().getHours(); return (h<5?"İyi geceler":h<12?"Günaydın":h<18?"İyi günler":"İyi akşamlar")+(S.name?", "+esc(S.name):""); }
+
+/* ---------- BUGÜN ---------- */
+function renderToday(s){
+  const k=todayKey(), d=day(k), t=TASK[d.taskId], e=S.entries[k];
+  let h=`<div class="hello"><div class="date">${fmt(k,{day:"numeric",month:"long",weekday:"long"})}</div><h1>${greet()}</h1></div>`;
+
+  if(e){
+    const tt=TASK[e.taskId]||t, diff=e.pre-e.post;
+    const msg = diff>0? `Zihnin bu durumu <span id="rn1">gerçekte olduğundan daha korkutucu</span> sandı. Her denemede bu yanılgı biraz daha küçülür.`
+              : diff===0? `Tahminin tam isabet. <span id="rn1">Gerginliğe rağmen yaptın</span>; asıl cesaret de bu.`
+              : `Beklediğinden zor geçti ama <span id="rn1">yine de yaptın</span>. Zor günlerde atılan adım daha değerli.`;
+    h+=`<article class="card task"><span class="tag sage">${ic("check")} Bugünün adımı tamam</span>
+      <h2 class="task-title">${esc(tt.title)}</h2>
+      <div class="result"><div><b style="color:${SCALE[e.pre][1]}">${SCALE[e.pre][0]}</b><span>Beklediğin</span></div><div class="arrow">${ic("arrow")}</div><div><b style="color:${SCALE[e.post][1]}">${SCALE[e.post][0]}</b><span>Yaşadığın</span></div></div>
+      <p class="insight">${msg}</p>
+      <div class="field"><label for="noteEdit">Notun <span class="saved" id="savedMark">· kaydedildi</span></label><textarea id="noteEdit" rows="2" placeholder="Ne öğrendin? (isteğe bağlı)">${esc(e.note)}</textarea></div>
+      <div class="countdown"><span>Yeni görev</span><b id="countdown">--:--:--</b></div></article>
+      <div class="card"><p class="label">Biliyor muydun?</p><p style="margin-top:6px">${TIPS[hash(k)%TIPS.length]}</p></div>
+      <div class="card donate"><div class="cup">${ic("coffee")}</div><div style="flex:1"><h3>Sana iyi geliyorsa</h3><p class="small muted" style="margin-top:2px">Cesaret Adımı ücretsiz ve reklamsız. Bir kahve ısmarlayarak böyle kalmasına destek olabilirsin.</p>
+        <a class="btn accent sm" style="margin-top:12px" href="${DONATE_URL}" target="_blank" rel="noopener">${ic("coffee")} Kahve ısmarla</a></div></div>`;
+  } else if(d.accepted){
+    h+=`<article class="card task"><span class="tag">Görevdesin</span>
+      <h2 class="task-title">${esc(t.title)}</h2><p class="task-desc">${esc(d.easy?t.easy:t.desc)}</p>
+      <ul class="tips"><li>Gerginlik yükselirse nefesini yavaşça ve uzun ver. Dalga geçecek.</li><li>Dikkatini kendinden çok karşındakine ver.</li><li>Amaç mükemmel olmak değil, denemek.</li></ul>
+      <button class="btn accent big" data-action="done">${ic("check")} Yaptım</button>
+      <div class="task-foot"><button class="linkbtn" data-action="go" data-view="tools">${ic("wind")} Önce nefes al</button><button class="linkbtn" data-action="unaccept">Vazgeç</button></div></article>`;
+  } else {
+    const left=MAX_SWAPS-d.swaps;
+    h+=`<article class="card task"><span class="tag ${d.easy?"sage":""}">${d.easy?ic("leaf")+" Kolay versiyon":"Günün görevi"}</span>
+      <h2 class="task-title">${esc(t.title)}</h2><p class="task-desc">${esc(d.easy?t.easy:t.desc)}</p>
+      <button class="btn primary big" data-action="accept">Bu görevi yapacağım</button>
+      <div class="task-foot"><button class="linkbtn" data-action="easy">${ic("leaf")} ${d.easy?"Normal versiyona dön":"Bana fazla geldi, kolaylaştır"}</button>
+        <button class="linkbtn" data-action="swap" ${left<=0?"disabled":""}>${ic("refresh")} Başka görev${left>0?` (${left})`:""}</button></div></article>`;
+  }
+
+  const lvAvg=s.atLevel.length? s.atLevel.reduce((a,x)=>a+x.post,0)/s.atLevel.length : 5;
+  if(S.level<5&&s.atLevel.length>=5&&lvAvg<=2.5&&S.luDismiss!==S.level){
+    h+=`<div class="card nudge"><div class="ico">${ic("up")}</div><div style="flex:1"><h3>Bir üst basamağa hazırsın gibi</h3>
+      <p class="small muted" style="margin-top:2px">Bu basamakta ${s.atLevel.length} görevi rahatça yaptın.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn sage sm" data-action="level-up">${S.level+1}. basamağa geç</button><button class="btn ghost sm" data-action="lu-no">Şimdilik kalsın</button></div></div></div>`;
+  }
+  if(!isStandalone()&&!S.installHidden&&s.total>=1&&!e){
+    h+=`<div class="card nudge"><div class="ico">${ic("phone")}</div><div style="flex:1"><h3>Telefonuna kur</h3><p class="small muted" style="margin-top:2px">Her gün tek dokunuşla aç, internetsiz de çalışsın.</p>
+      <button class="btn sm" style="margin-top:12px" data-action="install">${installEvt?"Şimdi kur":"Nasıl kurulur?"}</button></div><button class="x" data-action="hide-install" aria-label="Kapat">${ic("x")}</button></div>`;
+  }
+  if(S.why) h+=`<div class="card"><p class="label">Neden başladım?</p><p class="quote" style="margin-top:8px">“${esc(S.why)}”</p></div>`;
+
+  $("#view-today").innerHTML=h; tick();
+  if(e) annotate("#rn1",{type:"highlight",multiline:true,iterations:1},150);
+}
+
+let postPick=null;
+function pickSheet(kind){
+  const d=day(), pre=kind==="pre";
+  openSheet(`<h2>${pre?"Başlamadan önce":"Nasıl geçti?"}</h2><p class="muted" style="margin-top:4px">${pre?"Bu görevi düşününce ne kadar gerginsin?":"Gerçekte ne kadar gergin hissettin?"}</p>
+    <div class="scale5">${[1,2,3,4,5].map(v=>`<button data-action="${pre?"set-pre":"set-post"}" data-v="${v}"><i style="background:${SCALE[v][1]}"></i>${SCALE[v][0]}${!pre&&d.pre===v?"<small>tahminin</small>":""}</button>`).join("")}</div>
+    ${pre?"":`<div class="field"><label for="noteNew">Kısa not <span class="muted small">(isteğe bağlı)</span></label><textarea id="noteNew" rows="2" placeholder="Ne oldu? Ne öğrendin?"></textarea></div>
+    <button class="btn accent big" data-action="complete" id="completeBtn" disabled>Kaydet</button>`}`);
+}
+function complete(){
+  const k=todayKey(), d=day(k), t=TASK[d.taskId], before=earned(stats());
+  S.entries[k]={taskId:t.id,level:t.lv,cat:t.cat,easy:!!d.easy,pre:d.pre||3,post:postPick,note:$("#noteNew").value.trim(),at:Date.now()};
+  save(); closeSheet(); render(); celebrate();
+  const now=earned(stats());
+  toast(`Harika! +${xpOf(S.entries[k])} cesaret puanı`);
+  BADGES.filter(b=>now.has(b.id)&&!before.has(b.id)).forEach((b,i)=>setTimeout(()=>toast(`Yeni rozet: ${b.e} ${b.name}`),900+i*800));
+}
+
+/* ---------- GEÇMİŞ ---------- */
+let calY,calM,calSel=null;
+function renderHistory(s){
+  const now=new Date(); if(calY===undefined){ calY=now.getFullYear(); calM=now.getMonth(); }
+  const r=rank(s.xp), b=earned(s), tk=todayKey();
+  let h=`<div class="hello"><div class="date">Attığın her adım burada</div><h1>Geçmiş</h1></div>
+  <div class="card"><div class="stats3"><div><b id="rnStreak">${s.streak}</b><span>günlük seri</span></div><div><b>${s.longest}</b><span>en uzun seri</span></div><div><b>${s.total}</b><span>toplam adım</span></div></div>
+    <div class="rank"><div class="row"><div><p class="label">Rütben</p><h3 style="margin-top:2px">${r.name}</h3></div><span class="small muted">${s.xp} puan</span></div>
+    <div class="bar"><i style="width:${r.pct}%"></i></div><p class="small muted" style="margin-top:6px">${r.next?`${r.nextName} rütbesine ${r.next-s.xp} puan kaldı`:"En yüksek rütbedesin!"}</p></div></div>`;
+
+  const first=new Date(calY,calM,1), n=new Date(calY,calM+1,0).getDate(), off=(first.getDay()+6)%7;
+  let cells=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"].map(x=>`<div class="dow">${x}</div>`).join("")+`<div class="day empty"></div>`.repeat(off);
+  for(let i=1;i<=n;i++){
+    const k=calY+"-"+pad(calM+1)+"-"+pad(i), e=S.entries[k];
+    cells+=`<button class="day ${e?(e.easy?"easy":"done"):""} ${k===tk?"today":""} ${k>tk?"future":""} ${k===calSel?"sel":""}" data-action="cal-day" data-date="${k}" aria-label="${fmt(k)}">${i}</button>`;
+  }
+  h+=`<div class="card"><div class="cal-head"><button class="icon-btn" data-action="cal-prev" aria-label="Önceki ay">${ic("left")}</button><h3>${first.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})}</h3><button class="icon-btn" data-action="cal-next" aria-label="Sonraki ay">${ic("right")}</button></div>
+    <div class="cal-grid">${cells}</div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Görev</span><span><i style="background:var(--sage)"></i>Kolay versiyon</span></div>
+    <div class="detail" id="detail">${detailHTML(calSel||tk)}</div></div>`;
+
+  const last=s.list.slice(-14);
+  h+=`<div class="card"><h3>Beklenti ve gerçek</h3>`;
+  if(last.length<2) h+=`<p class="small muted" style="margin-top:6px">İki görev tamamladığında burada, beklediğin gerginlikle yaşadığını karşılaştıran bir grafik göreceksin.</p>`;
+  else h+=`<p class="small muted" style="margin-top:4px">Görevlerinin <b>%${Math.round(s.over/s.total*100)}</b>'i beklediğinden rahat geçti.</p>${chart(last)}
+    <div class="chart-legend"><span><i style="background:var(--accent)"></i>Beklediğin</span><span><i style="background:var(--sage)"></i>Yaşadığın</span></div>`;
+  h+=`</div><div class="card"><div class="row"><h3>Rozetler</h3><span class="small muted">${b.size}/${BADGES.length}</span></div>
+    <div class="badges">${BADGES.map(x=>`<div class="badge ${b.has(x.id)?"":"locked"}" title="${x.desc}"><span class="e">${x.e}</span><b>${x.name}</b></div>`).join("")}</div></div>`;
+  $("#view-history").innerHTML=h;
+  if(s.streak>0) annotate("#rnStreak",{type:"circle",padding:[2,10],animationDuration:1100},150);
+}
+function detailHTML(k){
+  const e=S.entries[k], tk=todayKey();
+  let h=`<p class="label">${fmt(k,{day:"numeric",month:"long",weekday:"long"})}</p>`;
+  if(!e) return h+`<p class="muted small" style="margin-top:6px">${k>tk?"Bu gün henüz gelmedi.":k===tk?"Bugünün görevi seni bekliyor.":"Bu gün kayıt yok. Sorun değil, önemli olan devam etmek."}</p>`;
+  const t=TASK[e.taskId];
+  return h+`<h3 style="margin-top:4px">${esc(t?t.title:"Görev")}${e.easy?' <span class="tag sage">kolay</span>':""}</h3>
+    <p class="small muted" style="margin-top:4px">Beklediğin: <b>${SCALE[e.pre][0]}</b> → Yaşadığın: <b>${SCALE[e.post][0]}</b> · +${xpOf(e)} puan</p>
+    ${e.note?`<div class="note-box">${esc(e.note)}</div>`:""}`;
+}
+function chart(list){
+  const W=600,H=210,pl=96,pr=12,pt=12,pb=26,n=list.length;
+  const x=i=>pl+i*(W-pl-pr)/(n-1), y=v=>pt+(5-v)*(H-pt-pb)/4;
+  const line=k=>list.map((e,i)=>`${x(i).toFixed(1)},${y(e[k]).toFixed(1)}`).join(" ");
+  let g=[1,3,5].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${pl-10}" y="${y(v)+4}" text-anchor="end">${SCALE[v][0]}</text>`).join("");
+  g+=list.map((e,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${parseKey(e.date).getDate()}</text>`).join("");
+  const dots=(k,c)=>list.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e[k])}" r="4" fill="var(--surface)" stroke="${c}" stroke-width="2.5"/>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Beklenen ve yaşanan gerginlik grafiği">${g}
+    <polyline points="${line("pre")}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <polyline points="${line("post")}" fill="none" stroke="var(--sage)" stroke-width="3"/>${dots("pre","var(--accent)")}${dots("post","var(--sage)")}</svg>`;
+}
+
+/* ---------- ARAÇLAR ---------- */
+let tool="breath", pattern="calm", gStep=0, libLv=0; const flipped=new Set();
+const PATTERNS={calm:["Sakin (4-6)",[["Nefes al",4,1],["Nefes ver",6,.55]]],box:["Kutu (4-4-4-4)",[["Nefes al",4,1],["Tut",4,1],["Nefes ver",4,.55],["Tut",4,.55]]],"478":["4-7-8",[["Nefes al",4,1],["Tut",7,1],["Nefes ver",8,.55]]]};
+const GROUND=[[5,"şey gör","Etrafına bak ve gördüğün beş şeyi sessizce say."],[4,"şeye dokun","Dokunabildiğin dört şeyi hisset: kıyafetin, masa, sandalye…"],[3,"ses duy","Duyabildiğin üç sesi fark et."],[2,"koku al","Alabildiğin iki kokuyu bul ya da sevdiğin iki kokuyu düşün."],[1,"tat fark et","Ağzındaki bir tadı fark et ya da bir yudum su iç."]];
+function renderTools(){
+  const tabs=[["breath","Nefes","wind"],["ground","Sakinleş","anchor"],["reframe","Düşünceler","message"],["library","Tüm görevler","list"]];
+  let h=`<div class="hello"><div class="date">Zor anlarda yanında</div><h1>Araçlar</h1></div>
+   <div class="tabs">${tabs.map(([id,l,i])=>`<button class="tab ${tool===id?"active":""}" data-action="tool" data-t="${id}">${ic(i)}${l}</button>`).join("")}</div>`;
+  if(tool==="breath"){
+    const P=PATTERNS[pattern];
+    h+=`<div class="card"><div class="seg">${Object.entries(PATTERNS).map(([k,p])=>`<button class="${pattern===k?"on":""}" data-action="pattern" data-p="${k}">${p[0]}</button>`).join("")}</div>
+     <div class="breath-stage"><div class="breath-circle" id="bc"><div><b id="bl">Hazır</b><span id="bn">${P[1].map(x=>x[1]).join("-")}</span></div></div></div>
+     <p class="small muted" style="text-align:center;margin-bottom:12px" id="bcyc">Görevden önce ya da gerginlik yükseldiğinde birkaç tur yap.</p>
+     <button class="btn primary block" data-action="breath" id="bbtn">Başlat</button></div>`;
+  } else if(tool==="ground"){
+    const done=gStep>=GROUND.length, g=GROUND[Math.min(gStep,4)];
+    h+=`<div class="card"><p class="small muted" style="text-align:center">Kaygı seni kafanın içine çektiğinde, bu egzersiz seni bulunduğun ana geri getirir.</p>
+     <div class="ground">${done?`<div class="num">✓</div><h2 style="margin-top:10px">Şimdi buradasın.</h2><p class="muted" style="margin-top:6px">Bir nefes al ve nasıl hissettiğini fark et.</p>`
+       :`<div class="num">${g[0]}</div><h2 style="margin-top:6px">${g[0]} ${g[1]}</h2><p class="muted" style="margin-top:6px">${g[2]}</p>`}
+     <div class="dots">${GROUND.map((_,i)=>`<i class="${i<gStep?"on":""}"></i>`).join("")}</div></div>
+     <button class="btn primary block" style="margin-top:18px" data-action="${done?"g-reset":"g-next"}">${done?"Baştan başla":"Sonraki"}</button></div>`;
+  } else if(tool==="reframe"){
+    h+=`<p class="small muted" style="margin-bottom:12px">Kaygının en sık kurduğu cümleler. Dokun, daha dengeli bir bakış gör.</p><div class="flips">`+
+      REFRAMES.map(([a,b],i)=>`<button class="flip ${flipped.has(i)?"on":""}" data-action="flip" data-i="${i}"><q>${esc(a)}</q><p>${esc(b)}</p><small>Dokun ve dengeli bakışı gör</small></button>`).join("")+`</div>`;
+  } else {
+    const k=todayKey(), locked=!!S.entries[k]||day(k).accepted, doneIds=new Set(Object.values(S.entries).map(e=>e.taskId));
+    h+=`<div class="tabs">${[0,1,2,3,4,5].map(l=>`<button class="tab ${libLv===l?"active":""}" data-action="lib" data-l="${l}">${l?l+". basamak":"Hepsi"}</button>`).join("")}</div>
+      ${locked?`<p class="small muted" style="margin-bottom:10px">Bugünün görevini zaten seçtin. Yarın buradan yeni bir görev seçebilirsin.</p>`:""}<div class="card">`+
+      TASKS.filter(t=>!libLv||t.lv===libLv).map(t=>`<div class="lib"><div class="lv">${t.lv}</div><div class="grow"><h4>${esc(t.title)}${doneIds.has(t.id)?` <span class="tag sage">${ic("check")}</span>`:""}</h4><p>${esc(t.desc)}</p></div>
+        ${locked?"":`<button class="btn sm" data-action="choose" data-id="${t.id}">Seç</button>`}</div>`).join("")+`</div>`;
+  }
+  $("#view-tools").innerHTML=h;
+}
+let bTimer=null,bPhase=0,bLeft=0,bCycles=0;
+function startBreath(){
+  const P=PATTERNS[pattern][1]; bPhase=-1; bCycles=0; $("#bbtn").textContent="Durdur";
+  const next=()=>{ bPhase=(bPhase+1)%P.length; const [l,sec,sc]=P[bPhase]; bLeft=sec; const c=$("#bc"); if(!c) return stopBreath();
+    c.style.transitionDuration=(l==="Tut"?.3:sec)+"s"; c.style.transform=`scale(${sc})`; $("#bl").textContent=l; $("#bn").textContent=bLeft; };
+  next();
+  bTimer=setInterval(()=>{
+    bLeft--;
+    if(bLeft<=0){ if(bPhase===P.length-1){ bCycles++; const el=$("#bcyc"); if(el) el.textContent=bCycles+" tur tamamlandı"; } next(); }
+    else { const el=$("#bn"); if(el) el.textContent=bLeft; else stopBreath(); }
+  },1000);
+}
+function stopBreath(){
+  if(bTimer){ clearInterval(bTimer); bTimer=null; }
+  const c=$("#bc"); if(c){ c.style.transitionDuration="1s"; c.style.transform="scale(.55)"; $("#bl").textContent="Hazır"; $("#bn").textContent=PATTERNS[pattern][1].map(x=>x[1]).join("-"); }
+  const b=$("#bbtn"); if(b) b.textContent="Başlat";
+}
+
+/* ---------- AYARLAR ---------- */
+function levelList(action,sel){ return `<div class="levels">${[1,2,3,4,5].map(l=>`<button class="lvl ${sel===l?"on":""}" data-action="${action}" data-l="${l}"><b>${l}</b><div><strong>${LEVELS[l][0]}</strong><span>${LEVELS[l][1]}</span></div></button>`).join("")}</div>`; }
+function renderSettings(){
+  const inst = isStandalone()? `<p class="small muted" style="margin-top:6px">${ic("check")} Uygulama olarak kullanıyorsun.</p>`
+    : `<p class="small muted" style="margin-top:4px">Ana ekranına ekle; tek dokunuşla aç, internetsiz de çalışsın.</p><button class="btn block" style="margin-top:12px" data-action="install">${ic("phone")} ${installEvt?"Telefonuma kur":"Nasıl kurulur?"}</button>`;
+  $("#view-settings").innerHTML=`<div class="hello"><div class="date">Kendine göre ayarla</div><h1>Ayarlar</h1></div>
+  <div class="card"><h3>Sen</h3>
+    <div class="field"><label for="setName">Adın <span class="muted small">(isteğe bağlı)</span></label><input type="text" id="setName" maxlength="40" value="${esc(S.name)}" placeholder="Sana nasıl hitap edelim?" data-input="name"></div>
+    <div class="field"><label for="setWhy">Neden başladım?</label><textarea id="setWhy" rows="2" maxlength="400" placeholder="Örn: Derste rahatça söz alabilmek istiyorum." data-input="why">${esc(S.why)}</textarea></div></div>
+  <div class="card"><h3>Zorluk basamağı</h3><p class="small muted" style="margin-top:4px">Değişiklik bir sonraki görevden itibaren geçerli olur.</p>${levelList("set-level",S.level)}</div>
+  <div class="card"><h3>Görünüm</h3><div class="seg" style="margin-top:12px">${[["auto","Otomatik"],["light","Açık"],["dark","Koyu"]].map(([v,l])=>`<button class="${S.theme===v?"on":""}" data-action="theme" data-v="${v}">${l}</button>`).join("")}</div></div>
+  <div class="card"><h3>Telefonuna kur</h3>${inst}</div>
+  <div class="card donate"><div class="cup">${ic("heart")}</div><div style="flex:1"><h3>Destek ol</h3><p class="small muted" style="margin-top:2px">Cesaret Adımı ücretsiz ve reklamsız. Destekçilere teşekkür mektubu ve yazdırılabilir cep kartları hediye.</p>
+    <a class="btn accent sm" style="margin-top:12px" href="${DONATE_URL}" target="_blank" rel="noopener">${ic("coffee")} Bir kahve ısmarla</a></div></div>
+  <div class="card"><h3>Yedekle</h3><p class="small muted" style="margin-top:4px">Verilerin sadece bu cihazda. Cihaz değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.</p>
+    <div class="grid2"><button class="btn" data-action="export">${ic("download")} Dosyaya kaydet</button><button class="btn" data-action="import">${ic("upload")} Dosyadan yükle</button>
+    <button class="btn" data-action="copy">${ic("copy")} Kodu kopyala</button><button class="btn" data-action="paste">${ic("clipboard")} Koddan yükle</button></div>
+    <button class="btn ghost danger block" style="margin-top:8px" data-action="reset">${ic("trash")} Tüm verileri sil</button></div>
+  <div class="notice">💛 Cesaret Adımı bir öz-yardım aracıdır, profesyonel desteğin yerini tutmaz. Kaygın günlük hayatını ciddi şekilde etkiliyorsa bir psikolog ya da psikiyatristle görüşmeyi düşün. Acil bir durumdaysan <b>112</b>'yi ara.</div>`;
+}
+
+/* ---------- Yedek ---------- */
+function toCode(){ return btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+function importData(text){
+  text=String(text||"").trim();
+  try{
+    const o=JSON.parse(text.startsWith("{")?text:decodeURIComponent(escape(atob(text.replace(/\s+/g,"")))));
+    if(!o||typeof o.entries!=="object") throw 0;
+    S=Object.assign(defaults(),o,{onboarded:true}); S.level=clampLevel(S.level); save(); applyTheme(); closeSheet(); render(); toast("Yedek yüklendi ✓");
+  }catch(e){ toast("Bu yedek okunamadı."); }
+}
+
+/* ---------- Karşılama ---------- */
+let obLevel=1;
+function onboarding(){
+  openSheet(`<h2 style="margin-top:6px">Hoş geldin 👋</h2>
+   <p class="muted" style="margin-top:8px">Her gün sosyal kaygını yenmek için <span id="rnOb">küçük bir adım</span>. Önce ne kadar gergin olacağını tahmin edeceksin, sonra gerçekte nasıl geçtiğini. Zamanla zihninin korkuyu ne kadar büyüttüğünü kendi gözünle göreceksin.</p>
+   <div class="field"><label>Nereden başlamak istersin?</label><div id="obLevels">${levelList("ob-level",obLevel)}</div></div>
+   <div class="field"><label for="obName">Adın <span class="muted small">(isteğe bağlı)</span></label><input type="text" id="obName" maxlength="40" placeholder="Sana nasıl hitap edelim?"></div>
+   <p class="small muted" style="margin-top:12px">🔒 Hesap yok. Verilerin yalnızca bu cihazda kalır.</p>
+   <button class="btn accent big" data-action="ob-done">Başlayalım</button>`,false);
+  annotate("#rnOb",{type:"underline",animationDuration:1200},400);
+}
+
+/* ============ OLAYLAR ============ */
+document.addEventListener("click",ev=>{
+  const m=$("#modal"); if(ev.target===m){ if(m.dataset.dismiss==="1") closeSheet(); return; }
+  const el=ev.target.closest("[data-action]"); if(!el) return;
+  const a=el.dataset.action, k=todayKey();
+  switch(a){
+    case "go": ev.preventDefault(); go(el.dataset.view); break;
+    case "accept": pickSheet("pre"); break;
+    case "set-pre": { const d=day(k); d.pre=+el.dataset.v; d.accepted=true; save(); closeSheet(); render(); toast("Sen yapabilirsin 💪"); break; }
+    case "unaccept": day(k).accepted=false; save(); render(); break;
+    case "easy": { const d=day(k); d.easy=!d.easy; save(); render(); break; }
+    case "swap": { const d=day(k); if(d.swaps>=MAX_SWAPS) return; d.swaps++; d.taskId=pickTask(k,S.level,d.swaps,[d.taskId]); d.easy=false; save(); render(); break; }
+    case "done": postPick=null; pickSheet("post"); break;
+    case "set-post": postPick=+el.dataset.v; document.querySelectorAll(".scale5 button").forEach(b=>b.classList.toggle("on",b===el)); $("#completeBtn").disabled=false; break;
+    case "complete": if(postPick) complete(); break;
+    case "level-up": S.level=clampLevel(S.level+1); save(); render(); toast(`${S.level}. basamak: ${LEVELS[S.level][0]}`); break;
+    case "lu-no": S.luDismiss=S.level; save(); render(); break;
+    case "install": doInstall(); break;
+    case "hide-install": S.installHidden=true; save(); render(); break;
+    case "cal-prev": if(--calM<0){calM=11;calY--;} render(); break;
+    case "cal-next": if(++calM>11){calM=0;calY++;} render(); break;
+    case "cal-day": calSel=el.dataset.date; document.querySelectorAll(".day.sel").forEach(x=>x.classList.remove("sel")); el.classList.add("sel"); $("#detail").innerHTML=detailHTML(calSel); break;
+    case "tool": stopBreath(); tool=el.dataset.t; render(); break;
+    case "pattern": stopBreath(); pattern=el.dataset.p; render(); break;
+    case "breath": bTimer?stopBreath():startBreath(); break;
+    case "g-next": gStep++; render(); break;
+    case "g-reset": gStep=0; render(); break;
+    case "flip": { const i=+el.dataset.i; flipped.has(i)?flipped.delete(i):flipped.add(i); el.classList.toggle("on"); break; }
+    case "lib": libLv=+el.dataset.l; render(); break;
+    case "choose": { const d=day(k); if(S.entries[k]||d.accepted) return; d.taskId=el.dataset.id; d.easy=false; save(); go("today"); toast("Bugünün görevi seçildi"); break; }
+    case "set-level": S.level=clampLevel(el.dataset.l); if(!S.entries[k]&&!day(k).accepted) delete S.days[k]; save(); render(); toast(`${S.level}. basamak: ${LEVELS[S.level][0]}`); break;
+    case "theme": S.theme=el.dataset.v; save(); applyTheme(); render(); break;
+    case "export": { const url=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})), l=document.createElement("a");
+      l.href=url; l.download="cesaret-adimi-yedek-"+k+".json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); toast("Yedek indirildi ✓"); break; }
+    case "import": $("#fileInput").click(); break;
+    case "copy": { const c=toCode(), fb=()=>openSheet(`<h2>Yedek kodun</h2><p class="muted">Bu kodu kopyalayıp güvenli bir yere kaydet.</p><div class="field"><textarea rows="5" readonly onfocus="this.select()" autofocus>${esc(c)}</textarea></div>`);
+      if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(c).then(()=>toast("Kod kopyalandı ✓"),fb); else fb(); break; }
+    case "paste": openSheet(`<h2>Koddan yükle</h2><p class="muted">Yedek kodunu yapıştır. Bu cihazdaki veriler bununla değiştirilir.</p><div class="field"><textarea id="codeIn" rows="5" autofocus></textarea></div><button class="btn accent big" data-action="do-paste">Yükle</button>`); break;
+    case "do-paste": importData($("#codeIn").value); break;
+    case "reset": openSheet(`<h2>Emin misin?</h2><p class="muted">Tüm geçmişin, notların ve rozetlerin kalıcı olarak silinecek.</p><button class="btn big" style="color:var(--danger)" data-action="do-reset">Evet, her şeyi sil</button><button class="btn ghost block" style="margin-top:8px" data-action="close">Vazgeç</button>`); break;
+    case "do-reset": S=defaults(); save(); applyTheme(); closeSheet(); go("today"); onboarding(); break;
+    case "close": closeSheet(); break;
+    case "ob-level": obLevel=+el.dataset.l; $("#obLevels").innerHTML=levelList("ob-level",obLevel); break;
+    case "ob-done": S.name=$("#obName").value.trim(); S.level=obLevel; S.onboarded=true; delete S.days[k]; save(); closeSheet(); render(); break;
+  }
+});
+let noteT=null;
+document.addEventListener("input",ev=>{
+  const el=ev.target;
+  if(el.dataset.input==="name"){ S.name=el.value.trim(); save(); }
+  else if(el.dataset.input==="why"){ S.why=el.value; save(); }
+  else if(el.id==="noteEdit"){ clearTimeout(noteT); noteT=setTimeout(()=>{ const e=S.entries[todayKey()]; if(e){ e.note=el.value; save(); const m=$("#savedMark"); if(m){ m.classList.add("show"); setTimeout(()=>m.classList.remove("show"),1500); } } },400); }
+});
+$("#fileInput").addEventListener("change",ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importData(r.result); r.readAsText(f); ev.target.value=""; });
+document.addEventListener("keydown",ev=>{ if(ev.key==="Escape"&&$("#modal").dataset.dismiss==="1") closeSheet(); });
+
+/* ============ TEMA, SAAT, BAŞLAT ============ */
+function applyTheme(){ if(S.theme==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme=S.theme; }
+let lastDay=todayKey();
+function tick(){
+  const el=$("#countdown");
+  if(el){ const n=new Date(), s=Math.max(0,Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000)); el.textContent=pad(s/3600|0)+":"+pad(s%3600/60|0)+":"+pad(s%60); }
+  const tk=todayKey(); if(tk!==lastDay){ lastDay=tk; render(); }
+}
+setInterval(tick,1000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) tick(); });
+
+applyTheme();
+if(!storageOK) $("#storageBanner").classList.add("show");
+const start=location.hash.slice(1);
+go(VIEWS.some(v=>v[0]===start)?start:"today");
+if(!S.onboarded) onboarding();
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
