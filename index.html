@@ -7,6 +7,15 @@
 <meta name="description" content="Sosyal kaygını her gün küçük bir görevle yen. Ücretsiz, reklamsız; verilerin yalnızca kendi cihazında saklanır.">
 <meta name="theme-color" content="#F5F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13161C" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Cesaret Adımı — Her gün küçük bir cesaret adımı">
+<meta property="og:description" content="Sosyal kaygını her gün küçük bir görevle yen. Ücretsiz, reklamsız, üyeliksiz.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tassamet47.github.io/sosyal-cesaret/">
+<meta property="og:image" content="https://tassamet47.github.io/sosyal-cesaret/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -21,6 +30,7 @@
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 <!-- El çizimi vurgular: github.com/rough-stuff/rough-notation -->
 <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" defer></script>
+<script src="share.js"></script>
 <style>
 :root{
   --bg:#F5F0E8; --surface:#FFFDF9; --surface-2:#F9F4EC; --ink:#1E2430; --muted:#6A6F7A; --line:#E7DFD3;
@@ -177,6 +187,8 @@ svg.chart text{fill:var(--muted);font-size:14px;font-family:var(--sans)}
 .badge .e{font-size:1.8rem;display:block;line-height:1.2}
 .badge b{display:block;font-size:.78rem;margin-top:4px}
 .badge.locked{opacity:.38;filter:grayscale(1)}
+button.badge{font:inherit;color:inherit;border:0;width:100%;cursor:pointer;transition:transform .1s}
+button.badge:active{transform:scale(.96)}
 
 /* Araçlar */
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none;padding-bottom:2px}
@@ -282,6 +294,12 @@ footer a{color:inherit}
 /* ============ AYARLAR ============ */
 const DONATE_URL = "https://www.shopier.com/TheGELISIM/54128400";
 const KEY = "cesaret-adimi-v2";
+const SITE_URL = "https://tassamet47.github.io/sosyal-cesaret/";
+// Paylaşım kartı ayarları (share.js)
+if(window.Paylas) Paylas.init({name:"Cesaret Adımı",slug:"cesaret-adimi",url:SITE_URL,logo:"🦁",c1:"#D9643A",c2:"#EA8A5E",deep:"#7A3218",sun:"#F6D9A8",
+  display:"Fraunces",sans:"Plus Jakarta Sans",pitch:"Her gün küçük bir cesaret adımı · ücretsiz",
+  invite:"Her gün küçük bir cesaret adımı atıyorum. Ücretsiz, reklamsız ve tamamen gizli; belki sana da iyi gelir 👇"});
+const MILESTONES = [3,7,14,21,30,50,75,100,150,200,250,300,365];
 const MAX_SWAPS = 2;
 
 /* ============ İKONLAR (Lucide — github.com/lucide-icons/lucide, ISC lisansı) ============ */
@@ -492,6 +510,26 @@ function rank(xp){
 }
 function earned(s){ return new Set(BADGES.filter(b=>b.t(s)).map(b=>b.id)); }
 
+/* ============ PAYLAŞIM ============ */
+function shareStreak(){
+  if(!window.Paylas) return;
+  const s=stats(), r=rank(s.xp), got=earned(s).size, done=!!S.entries[todayKey()];
+  const card= s.streak>0
+    ? {kicker:"Günlük seri",big:s.streak,unit:"gün",title:done?"Bugünkü cesaret adımımı attım!":"Cesaret yolculuğum sürüyor",
+       text:`🔥 Cesaret Adımı'nda ${s.streak} gündür her gün küçük bir cesaret adımı atıyorum! Ücretsiz ve tamamen gizli. Belki sana da iyi gelir:`}
+    : {kicker:"Yolculuğum",big:s.total,unit:"adım",title:"Cesaret yolculuğuma başladım!",
+       text:`🌱 Cesaret Adımı ile her gün küçük bir cesaret adımı atıyorum. Ücretsiz ve tamamen gizli:`};
+  Paylas.open(Object.assign(card,{name:S.name,sub:`Rütbem: ${r.name}`,
+    stats:[[s.total,"toplam adım"],[s.longest,"en uzun seri"],[got+"/"+BADGES.length,"rozet"]]}));
+}
+function shareBadge(id){
+  const b=BADGES.find(x=>x.id===id); if(!b||!window.Paylas) return;
+  const s=stats();
+  Paylas.open({heading:"Rozetini paylaş",name:S.name,kicker:"Yeni rozet",emoji:b.e,title:b.name,sub:b.desc+" ✓",
+    stats:[[s.streak,"gün seri"],[s.total,"toplam adım"],[s.xp,"puan"]],
+    text:`🏅 Cesaret Adımı'nda "${b.name}" rozetini kazandım! Her gün küçük bir cesaret adımı, ücretsiz:`});
+}
+
 /* ============ PWA (telefona kurulum) ============ */
 let installEvt=null;
 function isStandalone(){ return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }
@@ -543,7 +581,8 @@ function renderToday(s){
       <div class="result"><div><b style="color:${SCALE[e.pre][1]}">${SCALE[e.pre][0]}</b><span>Beklediğin</span></div><div class="arrow">${ic("arrow")}</div><div><b style="color:${SCALE[e.post][1]}">${SCALE[e.post][0]}</b><span>Yaşadığın</span></div></div>
       <p class="insight">${msg}</p>
       <div class="field"><label for="noteEdit">Notun <span class="saved" id="savedMark">· kaydedildi</span></label><textarea id="noteEdit" rows="2" placeholder="Ne öğrendin? (isteğe bağlı)">${esc(e.note)}</textarea></div>
-      <div class="countdown"><span>Yeni görev</span><b id="countdown">--:--:--</b></div></article>
+      <div class="countdown"><span>Yeni görev</span><b id="countdown">--:--:--</b></div>
+      <button class="btn accent block" style="margin-top:14px" data-action="share">${ic("share")} Başarını paylaş</button></article>
       <div class="card"><p class="label">Biliyor muydun?</p><p style="margin-top:6px">${TIPS[hash(k)%TIPS.length]}</p></div>
       <div class="card donate"><div class="cup">${ic("coffee")}</div><div style="flex:1"><h3>Sana iyi geliyorsa</h3><p class="small muted" style="margin-top:2px">Cesaret Adımı ücretsiz ve reklamsız. Bir kahve ısmarlayarak böyle kalmasına destek olabilirsin.</p>
         <a class="btn accent sm" style="margin-top:12px" href="${DONATE_URL}" target="_blank" rel="noopener">${ic("coffee")} Kahve ısmarla</a></div></div>`;
@@ -592,7 +631,12 @@ function complete(){
   save(); closeSheet(); render(); celebrate();
   const now=earned(stats());
   toast(`Harika! +${xpOf(S.entries[k])} cesaret puanı`);
-  BADGES.filter(b=>now.has(b.id)&&!before.has(b.id)).forEach((b,i)=>setTimeout(()=>toast(`Yeni rozet: ${b.e} ${b.name}`),900+i*800));
+  const fresh=BADGES.filter(b=>now.has(b.id)&&!before.has(b.id));
+  fresh.forEach((b,i)=>setTimeout(()=>toast(`Yeni rozet: ${b.e} ${b.name}`),900+i*800));
+  // Yeni rozet ya da seri kilometre taşında paylaşmayı öner
+  const st=stats().streak;
+  if(fresh.length) setTimeout(()=>shareBadge(fresh[fresh.length-1].id),2400+fresh.length*800);
+  else if(MILESTONES.includes(st)) setTimeout(shareStreak,2200);
 }
 
 /* ---------- GEÇMİŞ ---------- */
@@ -600,7 +644,7 @@ let calY,calM,calSel=null;
 function renderHistory(s){
   const now=new Date(); if(calY===undefined){ calY=now.getFullYear(); calM=now.getMonth(); }
   const r=rank(s.xp), b=earned(s), tk=todayKey();
-  let h=`<div class="hello"><div class="date">Attığın her adım burada</div><h1>Geçmiş</h1></div>
+  let h=`<div class="hello" style="display:flex;align-items:flex-end;gap:10px"><div style="flex:1"><div class="date">Attığın her adım burada</div><h1>Geçmiş</h1></div><button class="btn accent sm" data-action="share">${ic("share")} Paylaş</button></div>
   <div class="card"><div class="stats3"><div><b id="rnStreak">${s.streak}</b><span>günlük seri</span></div><div><b>${s.longest}</b><span>en uzun seri</span></div><div><b>${s.total}</b><span>toplam adım</span></div></div>
     <div class="rank"><div class="row"><div><p class="label">Rütben</p><h3 style="margin-top:2px">${r.name}</h3></div><span class="small muted">${s.xp} puan</span></div>
     <div class="bar"><i style="width:${r.pct}%"></i></div><p class="small muted" style="margin-top:6px">${r.next?`${r.nextName} rütbesine ${r.next-s.xp} puan kaldı`:"En yüksek rütbedesin!"}</p></div></div>`;
@@ -622,7 +666,8 @@ function renderHistory(s){
   else h+=`<p class="small muted" style="margin-top:4px">Görevlerinin <b>%${Math.round(s.over/s.total*100)}</b>'i beklediğinden rahat geçti.</p>${chart(last)}
     <div class="chart-legend"><span><i style="background:var(--accent)"></i>Beklediğin</span><span><i style="background:var(--sage)"></i>Yaşadığın</span></div>`;
   h+=`</div><div class="card"><div class="row"><h3>Rozetler</h3><span class="small muted">${b.size}/${BADGES.length}</span></div>
-    <div class="badges">${BADGES.map(x=>`<div class="badge ${b.has(x.id)?"":"locked"}" title="${x.desc}"><span class="e">${x.e}</span><b>${x.name}</b></div>`).join("")}</div></div>`;
+    <div class="badges">${BADGES.map(x=>b.has(x.id)?`<button class="badge" data-action="share-badge" data-id="${x.id}" title="${x.desc} · paylaşmak için dokun"><span class="e">${x.e}</span><b>${x.name}</b></button>`:`<div class="badge locked" title="${x.desc}"><span class="e">${x.e}</span><b>${x.name}</b></div>`).join("")}</div>
+    ${b.size?`<p class="small muted" style="margin-top:10px">Kazandığın bir rozete dokunarak paylaşabilirsin.</p>`:""}</div>`;
   $("#view-history").innerHTML=h;
   if(s.streak>0) annotate("#rnStreak",{type:"circle",padding:[2,10],animationDuration:1100},150);
 }
@@ -708,6 +753,8 @@ function renderSettings(){
     <div class="field"><label for="setName">Adın <span class="muted small">(isteğe bağlı)</span></label><input type="text" id="setName" maxlength="40" value="${esc(S.name)}" placeholder="Sana nasıl hitap edelim?" data-input="name"></div>
     <div class="field"><label for="setWhy">Neden başladım?</label><textarea id="setWhy" rows="2" maxlength="400" placeholder="Örn: Derste rahatça söz alabilmek istiyorum." data-input="why">${esc(S.why)}</textarea></div></div>
   <div class="card"><h3>Zorluk basamağı</h3><p class="small muted" style="margin-top:4px">Değişiklik bir sonraki görevden itibaren geçerli olur.</p>${levelList("set-level",S.level)}</div>
+  <div class="card"><h3>Arkadaşına öner</h3><p class="small muted" style="margin-top:4px">Cesaret Adımı sana iyi geliyorsa, ihtiyacı olabilecek biriyle paylaş.</p>
+    <button class="btn block" style="margin-top:12px" data-action="invite">${ic("share")} Bağlantıyı paylaş</button></div>
   <div class="card"><h3>Görünüm</h3><div class="seg" style="margin-top:12px">${[["auto","Otomatik"],["light","Açık"],["dark","Koyu"]].map(([v,l])=>`<button class="${S.theme===v?"on":""}" data-action="theme" data-v="${v}">${l}</button>`).join("")}</div></div>
   <div class="card"><h3>Telefonuna kur</h3>${inst}</div>
   <div class="card donate"><div class="cup">${ic("heart")}</div><div style="flex:1"><h3>Destek ol</h3><p class="small muted" style="margin-top:2px">Cesaret Adımı ücretsiz ve reklamsız. Destekçilere teşekkür mektubu ve yazdırılabilir cep kartları hediye.</p>
@@ -759,6 +806,9 @@ document.addEventListener("click",ev=>{
     case "complete": if(postPick) complete(); break;
     case "level-up": S.level=clampLevel(S.level+1); save(); render(); toast(`${S.level}. basamak: ${LEVELS[S.level][0]}`); break;
     case "lu-no": S.luDismiss=S.level; save(); render(); break;
+    case "share": shareStreak(); break;
+    case "share-badge": shareBadge(el.dataset.id); break;
+    case "invite": if(window.Paylas) Paylas.invite(); break;
     case "install": doInstall(); break;
     case "hide-install": S.installHidden=true; save(); render(); break;
     case "cal-prev": if(--calM<0){calM=11;calY--;} render(); break;
