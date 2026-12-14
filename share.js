@@ -126,7 +126,9 @@
 .pyl-main{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:16px;border:0;cursor:pointer;
   font:inherit;font-weight:800;font-size:16px;background:var(--accent,#333);color:var(--accent-ink,#fff)}
 .pyl-main:active,.pyl-net a:active,.pyl-net button:active{transform:scale(.97)}
-.pyl-net{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.pyl-net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.pyl-say{margin-top:10px;font-size:13px;line-height:1.45;text-align:left;padding:10px 12px;border-radius:12px;background:var(--accent-soft,rgba(0,0,0,.05));color:var(--ink,#222)}
+.pyl-say[hidden]{display:none}
 .pyl-net a,.pyl-net button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:14px;background:var(--surface,#fff);
   border:1px solid var(--line,#ddd);color:var(--ink,#111);text-decoration:none;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
 .pyl-net i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal}
@@ -136,6 +138,8 @@
   padding:11px 16px;border-radius:14px;font-weight:700;font-size:14.5px;font-family:var(--sans,system-ui,sans-serif);box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.pyl,.pyl-s{animation:none}}`;
   const SVG={
+    ig:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" style="fill:currentColor;stroke:none"/></svg>',
+    tt:'<svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg>',
     share:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>',
     dl:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
     wa:'<svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>',
@@ -158,10 +162,12 @@
     const u=encodeURIComponent(C.url), t=encodeURIComponent(text), tu=encodeURIComponent(text+" "+C.url);
     return [
       ["wa","WhatsApp","#25D366","https://wa.me/?text="+tu],
-      ["x","X","#111111","https://twitter.com/intent/tweet?text="+t+"&url="+u],
+      ["ig","Instagram","linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7)",""],
+      ["tt","TikTok","#111111",""],
       ["fb","Facebook","#1877F2","https://www.facebook.com/sharer/sharer.php?u="+u],
+      ["x","X","#111111","https://twitter.com/intent/tweet?text="+t+"&url="+u],
       ["tg","Telegram","#26A5E4","https://t.me/share/url?url="+u+"&text="+t]
-    ].map(([k,l,col,href])=>`<a href="${href}" target="_blank" rel="noopener"><i style="background:${col}">${SVG[k]}</i>${l}</a>`).join("")
+    ].map(([k,l,col,href])=>href?`<a href="${href}" target="_blank" rel="noopener"><i style="background:${col}">${SVG[k]}</i>${l}</a>`:`<button data-p="${k}"><i style="background:${col}">${SVG[k]}</i>${l}</button>`).join("")
       +`<button data-p="copy"><i style="background:var(--accent,#333);color:var(--accent-ink,#fff)">${SVG.link}</i>Kopyala</button>`;
   }
   function sheet(inner){ mount(); root.firstChild.innerHTML=inner; root.classList.add("on"); root.firstChild.scrollTop=0; }
@@ -172,6 +178,7 @@
       <div class="pyl-pv" id="pylPv"><span>Kart hazırlanıyor…</span></div>
       <button class="pyl-main" data-p="share" id="pylMain" disabled>${SVG.share} Paylaş</button>
       <div class="pyl-net">${links(shareText())}</div>
+      <p class="pyl-say" hidden></p>
       <p class="pyl-tip">${story?"Instagram için: <b>Paylaş</b>'a dokunup Instagram → Hikâye'yi seç. Açılmazsa görseli indirip hikâyene ekle.":"Instagram gönderisi, Facebook veya LinkedIn için bu 4:5 kartı kullan."}</p>`);
     build();
   }
@@ -218,7 +225,16 @@
     else if(p==="fmt"){ fmt=b.dataset.f; try{ localStorage.setItem("paylas-format",fmt); }catch(_){} render(); }
     else if(p==="share") shareNow();
     else if(p==="copy") copy();
+    else if(p==="ig"||p==="tt") social(p);
     else if(p==="invite-native") nativeLink();
+  }
+  function social(p){
+    const app=p==="ig"?"Instagram":"TikTok", t=shareText()+" "+C.url, say=root.querySelector(".pyl-say");
+    const tell=h=>{ if(say){ say.innerHTML=h; say.hidden=false; } };
+    if(file&&canFiles(file)){ navigator.share({files:[file]}).catch(()=>{}); count("image"); tell(`Açılan listeden <b>${app}</b>'u seç. Açıklamaya yapıştırman için metin panoya kopyalanıyor.`); }
+    else if(file){ download(); tell(`Görsel indirildi. <b>${app}</b>'u aç, ${p==="ig"?"hikâye ya da gönderi":"yeni gönderi"} oluştur ve galeriden seç. Metin panoya kopyalandı.`); }
+    else tell(`Bağlantı panoya kopyalandı. <b>${app}</b>'da ${p==="ig"?"hikâyene <b>Bağlantı</b> çıkartması ekleyip":"video açıklamasına ya da biyografine"} yapıştırabilirsin.`);
+    try{ navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{}); }catch(e){}
   }
   async function nativeLink(){
     if(navigator.share){ try{ await navigator.share({title:C.name,text:C.invite,url:C.url}); count("invite"); }catch(e){} }
@@ -230,11 +246,12 @@
     owner,
     open(d){ data=Object.assign({},d); data.who=d.name?owner(d.name)+" başarısı":""; render(); },
     invite(){
-      data={text:C.invite};
+      data={text:C.invite}; busy++; file=null;
       sheet(`<div class="pyl-h"><b>Arkadaşına öner</b><button class="pyl-x" data-p="close" aria-label="Kapat">×</button></div>
         <p style="color:var(--muted,#666);margin:-4px 0 14px;font-size:15px">${esc(C.name)} sana iyi geliyorsa, bir arkadaşın da faydalanabilir. Ücretsiz, reklamsız, üyeliksiz.</p>
         <button class="pyl-main" data-p="invite-native">${SVG.share} Bağlantıyı paylaş</button>
-        <div class="pyl-net">${links(C.invite)}</div>`);
+        <div class="pyl-net">${links(C.invite)}</div>
+        <p class="pyl-say" hidden></p>`);
     },
     draw, close
   };
