@@ -1,6 +1,6 @@
 // Cesaret Adımı — çevrimdışı çalışma (service worker)
 // Sayfa her açılışta önce internetten güncellenir; internet yoksa kayıtlı kopya açılır.
-const CACHE = "cesaret-adimi-v5";
+const CACHE = "cesaret-adimi-v6";
 const CORE = ["./", "./index.html", "./share.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
