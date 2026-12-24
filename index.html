@@ -580,7 +580,7 @@ function greet(){ const h=new Date().getHours(); return (h<5?"İyi geceler":h<12
 /* ---------- BUGÜN ---------- */
 function renderToday(s){
   const k=todayKey(), d=day(k), t=TASK[d.taskId], e=S.entries[k];
-  let h=`<div class="hello"><div class="date">${fmt(k,{day:"numeric",month:"long",weekday:"long"})}</div><h1>${greet()}</h1></div>`;
+  let h=`<div class="hello"><div class="date">${fmt(k,{day:"numeric",month:"long",weekday:"long"})}</div><h1>${greet()}</h1></div><div data-3d="cesaret" style="height:140px;margin:-6px 0 10px"></div>`;
 
   if(e){
     const tt=TASK[e.taskId]||t, diff=e.pre-e.post;
@@ -791,7 +791,7 @@ function importData(text){
 /* ---------- Karşılama ---------- */
 let obLevel=1;
 function onboarding(){
-  openSheet(`<h2 style="margin-top:6px">Hoş geldin 👋</h2>
+  openSheet(`<div data-3d="cesaret" style="height:130px;margin:-4px 0 6px"></div><h2 style="margin-top:6px">Hoş geldin 👋</h2>
    <p class="muted" style="margin-top:8px">Her gün sosyal kaygını yenmek için <span id="rnOb">küçük bir adım</span>. Önce ne kadar gergin olacağını tahmin edeceksin, sonra gerçekte nasıl geçtiğini. Zamanla zihninin korkuyu ne kadar büyüttüğünü kendi gözünle göreceksin.</p>
    <div class="field"><label>Nereden başlamak istersin?</label><div id="obLevels">${levelList("ob-level",obLevel)}</div></div>
    <div class="field"><label for="obName">Adın <span class="muted small">(isteğe bağlı)</span></label><input type="text" id="obName" maxlength="40" placeholder="Sana nasıl hitap edelim?"></div>
@@ -1040,5 +1040,6 @@ a[href*="shopier.com"].hg1x-bare{display:inline-flex;align-items:center;gap:.35e
 })();
 </script>
 <!-- HG1X:end -->
+<script src="/hergun1proje/3d.js?v=1" defer></script>
 </body>
 </html>
